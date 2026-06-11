@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* ── Monochrome editorial theme ────────────────────────────── */
+@theme {
+  --color-ink: #18181b;          /* headings / strong text */
+  --color-body: #33333a;         /* primary reading text */
+  --color-muted: #52525b;        /* secondary text */
+  --color-faint: #71717a;        /* meta / tertiary (AA on white) */
+  --color-line: #e4e4e7;         /* hairline rules */
+  --color-line-strong: #c4c4cc;  /* masthead framing rules */
+  --color-paper: #ffffff;
+
+  --color-accent: #7a1f2b;       /* oxblood — restrained accent */
+  --color-accent-deep: #5e1721;  /* hover / darker */
+
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-body);
+  background: var(--color-paper);
+  font-optical-sizing: auto;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Let Fraunces breathe at display sizes */
+:where(h1, h2, h3, .font-serif) {
+  font-optical-sizing: auto;
+  letter-spacing: normal;
+}
+
+/* Keyboard focus ring */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Anchor scroll offset under the sticky nav */
+[id] { scroll-margin-top: 5.5rem; }
+
+/* Editorial drop cap on the opening paragraph */
+.dropcap::first-letter {
+  font-family: var(--font-serif);
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.78;
+  font-weight: 600;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--color-ink);
+}
+
+/* Small-caps label utility */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
